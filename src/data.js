@@ -112,7 +112,7 @@ export const experience = [
   {
     icon: "code",
     role: "Web Developer Intern",
-    org: "Al Khazim Institute of Computer Science, UET Lahore",
+    org: "Al-Khawarizmi Institute of Computer Science (KICS), UET Lahore",
     dates: "Oct 2025 – Jun 2026",
     points: [
       "Built full-stack web apps with the MERN stack and Next.js, from database design to deployment.",
