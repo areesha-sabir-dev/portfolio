@@ -133,10 +133,10 @@ export const experience = [
   },
   {
     icon: "cap",
-    role: "MERN Stack Development Training",
-    org: "Arfa Software Technology Park, Lahore",
-    dates: "Completed Jul 2025",
-    points: ["Six months of certified training: built MERN apps including a CRUD app and a bakery management website."],
+    role: "Full Stack Web Development Certificate",
+    org: "isttaa Education, Arfa Software Technology Park",
+    dates: "Dec 2024 – Jul 2025",
+    points: ["Completed with Grade A and 95% attendance. Built MERN apps including a CRUD app and a bakery management website."],
   },
   {
     icon: "badge",
