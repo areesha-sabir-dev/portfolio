@@ -106,7 +106,7 @@ function Experience({ onJob }) {
         ))}
       </ul>
       <p className="degree">
-        <b>{education.degree}</b> <span>{education.school}</span> <span>December 2026</span> <strong>CGPA 3.6</strong>
+        <b>{education.degree}</b> <span>{education.school}</span> <strong>CGPA 3.6</strong>
       </p>
     </section>
   );

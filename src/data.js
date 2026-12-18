@@ -150,5 +150,5 @@ export const experience = [
 export const education = {
   degree: "BS Computer Science",
   school: "Hajvery University, Lahore",
-  detail: "CGPA 3.6 · Graduating Dec 2026",
+  detail: "CGPA 3.6",
 };
