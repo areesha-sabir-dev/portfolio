@@ -10,10 +10,15 @@ import glDetail from "./assets/shots/gl-detail.webp";
 import glCart from "./assets/shots/gl-cart.webp";
 import glSignup from "./assets/shots/gl-signup.webp";
 import glMobile from "./assets/shots/gl-mobile.webp";
+import certKics from "./assets/certificates/kics-internship-letter.webp";
+import certAlgomative from "./assets/certificates/algomative-experience-letter.webp";
+import certIsttaa from "./assets/certificates/isttaa-full-stack.webp";
+import certIcosst from "./assets/certificates/icosst-2025.webp";
 
 export const profile = {
   name: "Areesha Sabir",
   role: "MERN Stack Developer",
+  seeking: "Associate Software Engineer",
   location: "Lahore, Pakistan",
   email: "areeshasabir0325@gmail.com",
   github: "https://github.com/areesha-sabir-dev",
@@ -111,9 +116,9 @@ const postSale = async (order, description) => {
 export const experience = [
   {
     icon: "code",
-    role: "Web Developer Intern",
+    role: "MERN Stack Developer Intern",
     org: "Al-Khawarizmi Institute of Computer Science (KICS), UET Lahore",
-    dates: "Oct 2025 – Jun 2026",
+    dates: "Oct 2025 – Jul 2026",
     points: [
       "Built full-stack web apps with the MERN stack and Next.js, from database design to deployment.",
       "Developed the Double Entry System and the GreenLife plant shop shown on this page.",
@@ -122,7 +127,7 @@ export const experience = [
   },
   {
     icon: "planet",
-    role: "Junior Web Developer Intern",
+    role: "Web Developer Intern",
     org: "Algomative Technologies · Remote",
     dates: "Aug 2025 – Oct 2025",
     points: [
@@ -145,6 +150,13 @@ export const experience = [
     dates: "Dec 2025",
     points: ["Helped organise technical sessions and coordinate participants; received a Certificate of Recognition."],
   },
+];
+
+export const certificates = [
+  { title: "Internship Letter", by: "KICS, UET Lahore", date: "Oct 2025 – Jul 2026", src: certKics, alt: "Internship letter from Al-Khawarizmi Institute of Computer Science (KICS), UET Lahore" },
+  { title: "Experience Letter", by: "Algomative Technologies", date: "Aug 2025 – Oct 2025", src: certAlgomative, alt: "Experience letter from Algomative Technologies" },
+  { title: "Full Stack Web Development", by: "isttaa Education, Grade A", date: "Dec 2024 – Jul 2025", src: certIsttaa, alt: "Full Stack Web Development certificate from isttaa Education" },
+  { title: "Certificate of Recognition", by: "ICOSST 2025, Brainic Organizer", date: "Dec 2025", src: certIcosst, alt: "Certificate of Recognition from ICOSST 2025, UET Lahore" },
 ];
 
 export const education = {

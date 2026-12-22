@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { profile, projects, experience, education } from "./data.js";
+import { profile, projects, experience, certificates, education } from "./data.js";
 import { tech } from "./tech.js";
 import { Laptop, Orb, WorkIcon } from "./Art.jsx";
 import Globe from "./Globe.jsx";
@@ -16,6 +16,7 @@ const Nav = ({ onContact }) => (
   <nav className="nav" aria-label="Main">
     <a className="nav__logo" href="#top" aria-label="Back to top">AS</a>
     <a href="#experience">Experience</a>
+    <a className="nav__wide" href="#certificates">Certificates</a>
     <a href="#skills">Skills</a>
     <a href="#projects">Projects</a>
     <button type="button" onClick={onContact}>Contact</button>
@@ -73,7 +74,7 @@ function Hero() {
         </div>
       </div>
       <Typed />
-      <p className="hero__now">Based in Lahore and looking for a <b>junior developer role</b>.</p>
+      <p className="hero__now">Based in Lahore and looking for an <b>{profile.seeking}</b> role.</p>
       <p className="hero__about">
         I build web apps with React, Node.js and MongoDB. Two of them are live: a point of sale that does a
         restaurant's accounting, and an online plant shop. I'm a Computer Science graduate from Hajvery University.
@@ -108,6 +109,27 @@ function Experience({ onJob }) {
       <p className="degree">
         <b>{education.degree}</b> <span>{education.school}</span> <strong>CGPA 3.6</strong>
       </p>
+    </section>
+  );
+}
+
+function Certificates({ onZoom }) {
+  return (
+    <section className="wrap band certs" id="certificates">
+      <h2>Certificates</h2>
+      <p className="lead">Letters from both internships, my course and the conference. Open one to read it.</p>
+      <ul>
+        {certificates.map((c) => (
+          <li key={c.title}>
+            <button type="button" className="cert" onClick={() => onZoom(c)}>
+              <img src={c.src} alt="" />
+              <b>{c.title}</b>
+              <span>{c.by}</span>
+              <span className="cert__date">{c.date}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
@@ -247,7 +269,7 @@ function Contact({ onCopy }) {
     <footer className="contact" id="contact">
       <Globe horizon />
       <div className="wrap">
-        <h2>Hiring a junior developer?</h2>
+        <h2>Hiring an {profile.seeking}?</h2>
         <p className="lead">Write to me. I'd be glad to walk you through either project.</p>
         <p className="contact__mail"><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
         <p className="actions">
@@ -312,7 +334,7 @@ function Popup({ popup, onClose, onCopy }) {
         {contact && (
           <>
             <h2>Let's talk</h2>
-            <p className="lead">I'm looking for a junior developer role. Email is the quickest way to reach me.</p>
+            <p className="lead">I'm looking for an {profile.seeking} role. Email is the quickest way to reach me.</p>
             <p className="popup__mail"><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
             <p className="actions">
               <button type="button" className="btn" onClick={onCopy}>Copy email</button>
@@ -334,6 +356,11 @@ export default function App() {
   const [toast, setToast] = useState(null);
   const close = () => setPopup(null);
   const say = (text) => setToast({ text, at: Date.now() });
+
+  // A link such as /#certificates arrives before the page is drawn, so go there once it is
+  useEffect(() => {
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+  }, []);
 
   useEffect(() => {
     if (!toast) return;
@@ -357,6 +384,7 @@ export default function App() {
       <Hero />
       <main>
         <Experience onJob={(job) => setPopup({ job })} />
+        <Certificates onZoom={(shot) => setPopup({ shot })} />
         <Skills />
         <Projects onZoom={(shot) => setPopup({ shot })} onCode={(project) => setPopup({ project })} say={say} />
       </main>
