@@ -46,18 +46,23 @@ function Hero() {
           <p className="hero__why">The pages people see, the API behind them, and the database underneath.</p>
         </div>
       </div>
-      <h2 className="title">I'm a {profile.role}</h2>
-      <p className="hero__now">Based in Lahore and looking for an <b>{profile.seeking}</b> role.</p>
-      <p className="hero__about">
-        I build web apps with React, Node.js and MongoDB. Two of them are live: a point of sale that does a
-        restaurant's accounting, and an online plant shop. I'm a Computer Science graduate from Hajvery University.
-      </p>
-      <p className="actions">
-        <a className="btn" href="#projects">See the projects</a>
-        <a className="btn btn--line" href={profile.cv} download>Download CV</a>
-        <Out className="btn btn--line" href={profile.github}>GitHub</Out>
-        <Out className="btn btn--line" href={profile.linkedin}>LinkedIn</Out>
-      </p>
+      <div className="hero__me">
+        <img className="hero__photo" src={profile.photo} width="580" height="780" alt={profile.name} />
+        <div>
+          <h2 className="title">I'm a {profile.role}</h2>
+          <p className="hero__now">Based in Lahore and looking for an <b>{profile.seeking}</b> role.</p>
+          <p className="hero__about">
+            I build web apps with React, Node.js and MongoDB. Two of them are live: a point of sale that does a
+            restaurant's accounting, and an online plant shop. I'm a Computer Science graduate from Hajvery University.
+          </p>
+          <p className="actions">
+            <a className="btn" href="#projects">See the projects</a>
+            <a className="btn btn--line" href={profile.cv} download>Download CV</a>
+            <Out className="btn btn--line" href={profile.github}>GitHub</Out>
+            <Out className="btn btn--line" href={profile.linkedin}>LinkedIn</Out>
+          </p>
+        </div>
+      </div>
     </header>
   );
 }

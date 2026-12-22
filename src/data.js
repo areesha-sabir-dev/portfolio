@@ -1,4 +1,5 @@
 // All the text on the site lives here, so it can be changed without touching the layout.
+import photo from "./assets/areesha.webp";
 import dePos from "./assets/shots/de-pos.webp";
 import deDashboard from "./assets/shots/de-dashboard.webp";
 import deReports from "./assets/shots/de-reports.webp";
@@ -24,6 +25,7 @@ export const profile = {
   github: "https://github.com/areesha-sabir-dev",
   linkedin: "https://www.linkedin.com/in/areesha-sabir-1424a4375",
   cv: "/Areesha-Sabir-CV.pdf",
+  photo,
 };
 
 export const projects = [
