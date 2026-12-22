@@ -23,33 +23,6 @@ const Nav = ({ onContact }) => (
   </nav>
 );
 
-/* Types each role out, waits, deletes it and types the next one */
-const ROLES = ["Full-Stack Developer", "MERN Stack Developer"];
-
-function Typed() {
-  const [text, setText] = useState(ROLES[0]);
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let role = 0, length = ROLES[0].length, adding = false, timer;
-    const tick = () => {
-      length += adding ? 1 : -1;
-      setText(ROLES[role].slice(0, length));
-      let wait = adding ? 75 : 35;
-      if (adding && length === ROLES[role].length) [adding, wait] = [false, 2600];
-      else if (!adding && length === 0) [adding, role, wait] = [true, (role + 1) % ROLES.length, 300];
-      timer = setTimeout(tick, wait);
-    };
-    timer = setTimeout(tick, 2600);
-    return () => clearTimeout(timer);
-  }, []);
-  return (
-    <h2 className="typed">
-      <span className="sr-only">I'm a {ROLES[0]}.</span>
-      <span aria-hidden="true">I'm a {text}<i className="caret" /></span>
-    </h2>
-  );
-}
-
 function Hero() {
   return (
     <header className="hero wrap" id="top">
@@ -73,7 +46,7 @@ function Hero() {
           <p className="hero__why">The pages people see, the API behind them, and the database underneath.</p>
         </div>
       </div>
-      <Typed />
+      <h2 className="title">I'm a {profile.role}</h2>
       <p className="hero__now">Based in Lahore and looking for an <b>{profile.seeking}</b> role.</p>
       <p className="hero__about">
         I build web apps with React, Node.js and MongoDB. Two of them are live: a point of sale that does a

@@ -17,7 +17,7 @@ import certIcosst from "./assets/certificates/icosst-2025.webp";
 
 export const profile = {
   name: "Areesha Sabir",
-  role: "MERN Stack Developer",
+  role: "Full-Stack Developer (MERN)",
   seeking: "Associate Software Engineer",
   location: "Lahore, Pakistan",
   email: "areeshasabir0325@gmail.com",
